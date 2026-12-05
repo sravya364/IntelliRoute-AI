@@ -1,3 +1,4 @@
+import os
 import json
 import sqlite3
 
@@ -9,7 +10,12 @@ from backend.app.monitoring.schemas import RequestLog
 
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
-DB_PATH = ROOT_DIR / "intelliroute.db"
+DB_PATH = Path(
+    os.environ.get(
+        "DATABASE_PATH",
+        str(ROOT_DIR / "intelliroute.db"),
+    )
+)
 
 
 def get_connection():
