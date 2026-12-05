@@ -5,7 +5,9 @@ from backend.app.core.config import settings
 import time
 
 from dataclasses import replace
-from backend.app.providers.runtime import get_runtime_provider
+from backend.app.providers.runtime import (
+    get_runtime_snapshot as get_runtime_provider,
+)
 
 from backend.app.routing.fallback import (
     get_fallback_chain,
@@ -31,9 +33,14 @@ async def generate_with_fallback(
 
         attempt_start = time.perf_counter()
         version = None
+        activated_at = None
 
         try:
-            provider, version = get_runtime_provider(model)
+            snapshot = get_runtime_provider(model)
+            provider, version = snapshot[:2]
+            activated_at = (
+                snapshot[2] if len(snapshot) > 2 else None
+            )
 
             response = await asyncio.wait_for(
                 provider.generate(prompt),
@@ -60,6 +67,7 @@ async def generate_with_fallback(
                     ),
                     error=type(exc).__name__,
                     version=version,
+                    activated_at=activated_at,
                 )
             )
 
@@ -70,6 +78,7 @@ async def generate_with_fallback(
                 model=model,
                 status="success",
                 version=version,
+                activated_at=activated_at,
                 latency_ms=round(
                     (time.perf_counter() - attempt_start) * 1000,
                     2,

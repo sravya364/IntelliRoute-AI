@@ -22,12 +22,17 @@ VERSIONED_PROVIDERS = {
 
 
 def get_runtime_provider(model):
+    provider, version, _ = get_runtime_snapshot(model)
+    return provider, version
+
+
+def get_runtime_snapshot(model):
     if settings.provider_mode != "mock":
-        return get_providers()[model], None
+        return get_providers()[model], None, None
 
     with closing(get_connection()) as connection:
         active = connection.execute("""
-            SELECT a.version, v.simulated, v.status
+            SELECT a.version, a.activated_at, v.simulated, v.status
             FROM active_model_versions AS a
             JOIN model_versions AS v
               ON a.model = v.model
@@ -36,7 +41,7 @@ def get_runtime_provider(model):
         """, (model,)).fetchone()
 
     if active is None:
-        return PROVIDERS[model], None
+        return PROVIDERS[model], None, None
 
     version = active["version"]
 
@@ -53,4 +58,4 @@ def get_runtime_provider(model):
             f"No runtime configuration for {model}:{version}"
         )
 
-    return provider, version
+    return provider, version, active["activated_at"]

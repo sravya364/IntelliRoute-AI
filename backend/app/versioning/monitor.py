@@ -1,4 +1,4 @@
-﻿import json
+import json
 
 from contextlib import closing
 
@@ -40,6 +40,7 @@ def monitor_active_version(model):
             if (
                 attempt["model"] == model
                 and attempt.get("version") == version
+                and attempt.get("activated_at") == active["activated_at"]
             ):
                 observations.append(attempt)
 
@@ -92,6 +93,7 @@ def monitor_active_version(model):
         quality=record["quality"],
         reliability=reliability,
         latency_ms=latency,
+        expected_activation=active["activated_at"],
     )
 
     return {

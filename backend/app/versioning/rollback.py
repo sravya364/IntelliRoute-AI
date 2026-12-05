@@ -1,4 +1,4 @@
-﻿import math
+import math
 
 from contextlib import closing
 
@@ -123,6 +123,7 @@ def check_degradation(
     quality,
     reliability,
     latency_ms,
+    expected_activation=None,
 ):
 
     values = (quality, reliability, latency_ms)
@@ -163,6 +164,19 @@ def check_degradation(
 
             if active is None:
                 raise ValueError("No active version")
+
+            if expected_activation is not None and (
+                active["version"] != version
+                or active["activated_at"] != expected_activation
+            ):
+                return {
+                    "model": model,
+                    "version": version,
+                    "status": "stale_observation",
+                    "degraded": False,
+                    "rolled_back": False,
+                    "violations": [],
+                }
 
             if active["version"] != version:
                 raise ValueError("Observation is for an inactive version")

@@ -10,6 +10,7 @@ class ProviderAttempt:
     latency_ms: float
     error: str | None = None
     version: str | None = None
+    activated_at: str | None = None
 
 
 @dataclass(frozen=True)
