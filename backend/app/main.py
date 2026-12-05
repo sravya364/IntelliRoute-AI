@@ -54,3 +54,8 @@ app.include_router(agents_router)
 from backend.app.api.routing import router as routing_router
 
 app.include_router(routing_router)
+
+
+from backend.app.api.versioning import router as versioning_router
+
+app.include_router(versioning_router)

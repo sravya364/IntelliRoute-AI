@@ -61,6 +61,11 @@ def initialize_database():
                     )
 
 
+    from backend.app.versioning.database import initialize_version_registry
+
+    initialize_version_registry()
+
+
 def save_request_log(log: RequestLog):
     with closing(get_connection()) as connection:
         with connection:
