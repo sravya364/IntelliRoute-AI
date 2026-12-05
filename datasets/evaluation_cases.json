@@ -1,0 +1,42 @@
+[
+    {
+        "case_id": "EVAL-001",
+        "prompt": "What is the capital of India?",
+        "expected_answer": "New Delhi",
+        "category": "factual",
+        "difficulty": "simple",
+        "required_keywords": ["New Delhi"]
+    },
+    {
+        "case_id": "EVAL-002",
+        "prompt": "What is 15 multiplied by 12?",
+        "expected_answer": "180",
+        "category": "mathematics",
+        "difficulty": "simple",
+        "required_keywords": ["180"]
+    },
+    {
+        "case_id": "EVAL-003",
+        "prompt": "Explain the difference between a list and a tuple in Python.",
+        "expected_answer": "Lists are mutable while tuples are immutable.",
+        "category": "programming",
+        "difficulty": "moderate",
+        "required_keywords": ["mutable", "immutable"]
+    },
+    {
+        "case_id": "EVAL-004",
+        "prompt": "Explain the purpose of Docker containers.",
+        "expected_answer": "Docker containers package applications and their dependencies in isolated environments.",
+        "category": "devops",
+        "difficulty": "moderate",
+        "required_keywords": ["applications", "dependencies", "isolated"]
+    },
+    {
+        "case_id": "EVAL-005",
+        "prompt": "Design a reliable distributed system with automatic failure recovery.",
+        "expected_answer": "Use redundancy, health checks, failover, monitoring and load balancing.",
+        "category": "system_design",
+        "difficulty": "complex",
+        "required_keywords": ["redundancy", "health checks", "failover", "monitoring", "load balancing"]
+    }
+]
