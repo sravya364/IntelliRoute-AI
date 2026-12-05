@@ -34,3 +34,7 @@ async def health():
         "environment": settings.environment,
         "provider_mode": settings.provider_mode
     }
+
+from backend.app.api.generation import router as generation_router
+
+app.include_router(generation_router)
