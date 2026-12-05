@@ -44,3 +44,8 @@ from backend.app.api.monitoring import router as monitoring_router
 
 initialize_database()
 app.include_router(monitoring_router)
+
+
+from backend.app.api.agents import router as agents_router
+
+app.include_router(agents_router)

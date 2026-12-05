@@ -1,0 +1,318 @@
+[
+  {
+    "case_id": "coding_001",
+    "task_type": "coding",
+    "difficulty": "easy",
+    "prompt": "Write a Python function named reverse_string to reverse a string.",
+    "expected_answer": "def reverse_string(s): return s[::-1]",
+    "required_keywords": [
+      "return"
+    ],
+    "expected_functions": [
+      "reverse_string"
+    ]
+  },
+  {
+    "case_id": "coding_002",
+    "task_type": "coding",
+    "difficulty": "easy",
+    "prompt": "Write a Python function named is_even to check whether a number is even.",
+    "expected_answer": "def is_even(n): return n % 2 == 0",
+    "required_keywords": [
+      "return"
+    ],
+    "expected_functions": [
+      "is_even"
+    ]
+  },
+  {
+    "case_id": "coding_003",
+    "task_type": "coding",
+    "difficulty": "medium",
+    "prompt": "Implement a Python function named factorial using recursion.",
+    "expected_answer": "def factorial(n): return 1 if n <= 1 else n * factorial(n-1)",
+    "required_keywords": [
+      "return",
+      "if"
+    ],
+    "expected_functions": [
+      "factorial"
+    ]
+  },
+  {
+    "case_id": "coding_004",
+    "task_type": "coding",
+    "difficulty": "medium",
+    "prompt": "Implement a Python function named count_words using a dictionary.",
+    "expected_answer": "def count_words(text):\n    counts = {}\n    for word in text.split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts",
+    "required_keywords": [
+      "for",
+      "return"
+    ],
+    "expected_functions": [
+      "count_words"
+    ]
+  },
+  {
+    "case_id": "coding_005",
+    "task_type": "coding",
+    "difficulty": "hard",
+    "prompt": "Implement binary search in Python using a function named binary_search. Return the index or -1.",
+    "expected_answer": "def binary_search(arr, target):\n    low, high = 0, len(arr)-1\n    while low <= high:\n        mid = (low+high)//2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            low = mid+1\n        else:\n            high = mid-1\n    return -1",
+    "required_keywords": [
+      "while",
+      "return",
+      "if"
+    ],
+    "expected_functions": [
+      "binary_search"
+    ]
+  },
+  {
+    "case_id": "coding_006",
+    "task_type": "coding",
+    "difficulty": "hard",
+    "prompt": "Implement a Python function named merge_sorted that merges two sorted lists using two pointers.",
+    "expected_answer": "def merge_sorted(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            j += 1\n    return result + a[i:] + b[j:]",
+    "required_keywords": [
+      "while",
+      "append",
+      "return"
+    ],
+    "expected_functions": [
+      "merge_sorted"
+    ]
+  },
+  {
+    "case_id": "reasoning_001",
+    "task_type": "reasoning",
+    "difficulty": "easy",
+    "prompt": "Calculate 15 multiplied by 12. End with Final answer: followed by the number.",
+    "expected_answer": "180",
+    "required_keywords": [
+      "multiply",
+      "15",
+      "12"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "reasoning_002",
+    "task_type": "reasoning",
+    "difficulty": "easy",
+    "prompt": "Calculate 144 divided by 12. End with Final answer: followed by the number.",
+    "expected_answer": "12",
+    "required_keywords": [
+      "144",
+      "12"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "reasoning_003",
+    "task_type": "reasoning",
+    "difficulty": "medium",
+    "prompt": "Calculate 15 percent of 240. End with Final answer: followed by the number.",
+    "expected_answer": "36",
+    "required_keywords": [
+      "240",
+      "15"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "reasoning_004",
+    "task_type": "reasoning",
+    "difficulty": "medium",
+    "prompt": "Solve 3x + 7 = 28. End with Final answer: followed by the value of x.",
+    "expected_answer": "7",
+    "required_keywords": [
+      "21",
+      "3"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "reasoning_005",
+    "task_type": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A server processes 120 requests per minute. Traffic increases by 25 percent and then decreases by 20 percent. Calculate the final requests per minute. End with Final answer: followed by the number.",
+    "expected_answer": "120",
+    "required_keywords": [
+      "150",
+      "20"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "reasoning_006",
+    "task_type": "reasoning",
+    "difficulty": "hard",
+    "prompt": "Two independent services each have failure probability 0.1. Calculate the probability that both fail simultaneously. Give a decimal after Final answer:",
+    "expected_answer": "0.01",
+    "required_keywords": [
+      "independent",
+      "0.1"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "summary_001",
+    "task_type": "summarization",
+    "difficulty": "easy",
+    "prompt": "Summarize: Docker packages applications and dependencies into isolated containers. This improves portability.",
+    "expected_answer": "Docker packages applications and dependencies into isolated containers.",
+    "required_keywords": [
+      "applications",
+      "dependencies",
+      "containers"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "summary_002",
+    "task_type": "summarization",
+    "difficulty": "easy",
+    "prompt": "Summarize: Git tracks changes in source code and helps developers collaborate on software projects.",
+    "expected_answer": "Git tracks code changes and supports collaboration.",
+    "required_keywords": [
+      "git",
+      "changes",
+      "collaboration"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "summary_003",
+    "task_type": "summarization",
+    "difficulty": "medium",
+    "prompt": "Summarize: CI automatically builds and tests code changes. CD automates software delivery and reduces manual deployment effort.",
+    "expected_answer": "CI automates builds and testing while CD automates software delivery.",
+    "required_keywords": [
+      "testing",
+      "delivery",
+      "automates"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "summary_004",
+    "task_type": "summarization",
+    "difficulty": "medium",
+    "prompt": "Summarize: Monitoring collects system metrics. Alerts notify engineers about failures. Logs help investigate problems.",
+    "expected_answer": "Monitoring collects metrics, alerts report failures and logs support investigation.",
+    "required_keywords": [
+      "metrics",
+      "alerts",
+      "logs"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "summary_005",
+    "task_type": "summarization",
+    "difficulty": "hard",
+    "prompt": "Summarize: Distributed systems improve availability using redundancy. Health checks detect unhealthy instances. Failover redirects requests to healthy instances. Load balancing distributes traffic.",
+    "expected_answer": "Distributed systems use redundancy, health checks, failover and load balancing to improve availability.",
+    "required_keywords": [
+      "redundancy",
+      "health checks",
+      "failover",
+      "load balancing"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "summary_006",
+    "task_type": "summarization",
+    "difficulty": "hard",
+    "prompt": "Summarize: LLM routing selects models based on task complexity, latency, cost and quality. Monitoring tracks performance while fallback mechanisms recover from provider failures.",
+    "expected_answer": "LLM routing balances complexity, latency, cost and quality while monitoring and fallback improve reliability.",
+    "required_keywords": [
+      "latency",
+      "cost",
+      "quality",
+      "fallback"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "qa_001",
+    "task_type": "question_answering",
+    "difficulty": "easy",
+    "prompt": "What is Kubernetes used for?",
+    "expected_answer": "Kubernetes automates container deployment scaling and management.",
+    "required_keywords": [
+      "deployment",
+      "scaling",
+      "management"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "qa_002",
+    "task_type": "question_answering",
+    "difficulty": "easy",
+    "prompt": "What is an API?",
+    "expected_answer": "An API allows software applications to communicate and exchange data.",
+    "required_keywords": [
+      "applications",
+      "communicate",
+      "data"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "qa_003",
+    "task_type": "question_answering",
+    "difficulty": "medium",
+    "prompt": "What is the purpose of database indexing?",
+    "expected_answer": "Database indexing improves query performance by reducing the amount of data scanned.",
+    "required_keywords": [
+      "query",
+      "performance",
+      "data"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "qa_004",
+    "task_type": "question_answering",
+    "difficulty": "medium",
+    "prompt": "What is a load balancer?",
+    "expected_answer": "A load balancer distributes incoming traffic across multiple servers to improve availability.",
+    "required_keywords": [
+      "traffic",
+      "servers",
+      "availability"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "qa_005",
+    "task_type": "question_answering",
+    "difficulty": "hard",
+    "prompt": "Explain the purpose of a circuit breaker in distributed systems.",
+    "expected_answer": "A circuit breaker prevents repeated requests to failing services and allows recovery after a cooldown period.",
+    "required_keywords": [
+      "failing",
+      "recovery",
+      "requests"
+    ],
+    "expected_functions": []
+  },
+  {
+    "case_id": "qa_006",
+    "task_type": "question_answering",
+    "difficulty": "hard",
+    "prompt": "Explain the purpose of model rollback in LLMOps.",
+    "expected_answer": "Model rollback restores a previous stable model version when deployment causes quality or reliability degradation.",
+    "required_keywords": [
+      "stable",
+      "version",
+      "quality",
+      "reliability"
+    ],
+    "expected_functions": []
+  }
+]

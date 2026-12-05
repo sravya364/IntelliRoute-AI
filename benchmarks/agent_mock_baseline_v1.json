@@ -1,0 +1,2651 @@
+{
+  "total_models": 3,
+  "total_cases": 24,
+  "summary": {
+    "total_evaluations": 72,
+    "completed_evaluations": 72,
+    "failed_evaluations": 0,
+    "passed_evaluations": 0,
+    "pass_rate": 0.0,
+    "average_quality_score": 0.05,
+    "average_latency_ms": 574.05,
+    "total_cost_usd": 0.008694
+  },
+  "model_summaries": {
+    "intelliroute-lite": {
+      "total_evaluations": 24,
+      "completed_evaluations": 24,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.05,
+      "average_latency_ms": 207.07,
+      "total_cost_usd": 0.000414
+    },
+    "intelliroute-balanced": {
+      "total_evaluations": 24,
+      "completed_evaluations": 24,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.05,
+      "average_latency_ms": 506.8,
+      "total_cost_usd": 0.00207
+    },
+    "intelliroute-pro": {
+      "total_evaluations": 24,
+      "completed_evaluations": 24,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.05,
+      "average_latency_ms": 1008.29,
+      "total_cost_usd": 0.00621
+    }
+  },
+  "task_summaries": {
+    "coding": {
+      "total_evaluations": 18,
+      "completed_evaluations": 18,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 573.8,
+      "total_cost_usd": 0.001953
+    },
+    "reasoning": {
+      "total_evaluations": 18,
+      "completed_evaluations": 18,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 574.72,
+      "total_cost_usd": 0.002772
+    },
+    "summarization": {
+      "total_evaluations": 18,
+      "completed_evaluations": 18,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.2,
+      "average_latency_ms": 572.87,
+      "total_cost_usd": 0.002646
+    },
+    "question_answering": {
+      "total_evaluations": 18,
+      "completed_evaluations": 18,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 574.84,
+      "total_cost_usd": 0.001323
+    }
+  },
+  "model_task_summaries": [
+    {
+      "model": "intelliroute-lite",
+      "task_type": "coding",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 204.65,
+      "total_cost_usd": 9.3e-05
+    },
+    {
+      "model": "intelliroute-lite",
+      "task_type": "reasoning",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 205.65,
+      "total_cost_usd": 0.000132
+    },
+    {
+      "model": "intelliroute-lite",
+      "task_type": "summarization",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.2,
+      "average_latency_ms": 207.59,
+      "total_cost_usd": 0.000126
+    },
+    {
+      "model": "intelliroute-lite",
+      "task_type": "question_answering",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 210.4,
+      "total_cost_usd": 6.3e-05
+    },
+    {
+      "model": "intelliroute-balanced",
+      "task_type": "coding",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 507.37,
+      "total_cost_usd": 0.000465
+    },
+    {
+      "model": "intelliroute-balanced",
+      "task_type": "reasoning",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 509.28,
+      "total_cost_usd": 0.00066
+    },
+    {
+      "model": "intelliroute-balanced",
+      "task_type": "summarization",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.2,
+      "average_latency_ms": 505.4,
+      "total_cost_usd": 0.00063
+    },
+    {
+      "model": "intelliroute-balanced",
+      "task_type": "question_answering",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 505.16,
+      "total_cost_usd": 0.000315
+    },
+    {
+      "model": "intelliroute-pro",
+      "task_type": "coding",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 1009.38,
+      "total_cost_usd": 0.001395
+    },
+    {
+      "model": "intelliroute-pro",
+      "task_type": "reasoning",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 1009.23,
+      "total_cost_usd": 0.00198
+    },
+    {
+      "model": "intelliroute-pro",
+      "task_type": "summarization",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.2,
+      "average_latency_ms": 1005.61,
+      "total_cost_usd": 0.00189
+    },
+    {
+      "model": "intelliroute-pro",
+      "task_type": "question_answering",
+      "total_evaluations": 6,
+      "completed_evaluations": 6,
+      "failed_evaluations": 0,
+      "passed_evaluations": 0,
+      "pass_rate": 0.0,
+      "average_quality_score": 0.0,
+      "average_latency_ms": 1008.95,
+      "total_cost_usd": 0.000945
+    }
+  ],
+  "results": [
+    {
+      "case_id": "coding_001",
+      "task_type": "coding",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 200.22,
+      "cost_usd": 1.4e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_002",
+      "task_type": "coding",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 204.53,
+      "cost_usd": 1.7e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_003",
+      "task_type": "coding",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 211.6,
+      "cost_usd": 1.2e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_004",
+      "task_type": "coding",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 201.37,
+      "cost_usd": 1.3e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_005",
+      "task_type": "coding",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 205.18,
+      "cost_usd": 1.9e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_006",
+      "task_type": "coding",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 205.0,
+      "cost_usd": 1.8e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_001",
+      "task_type": "reasoning",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 204.06,
+      "cost_usd": 1.7e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_002",
+      "task_type": "reasoning",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 201.37,
+      "cost_usd": 1.7e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_003",
+      "task_type": "reasoning",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 208.17,
+      "cost_usd": 1.7e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_004",
+      "task_type": "reasoning",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 212.24,
+      "cost_usd": 2e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_005",
+      "task_type": "reasoning",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 204.02,
+      "cost_usd": 3.6e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_006",
+      "task_type": "reasoning",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 204.03,
+      "cost_usd": 2.5e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_001",
+      "task_type": "summarization",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 201.5,
+      "cost_usd": 1.6e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_002",
+      "task_type": "summarization",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 201.88,
+      "cost_usd": 1.8e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_003",
+      "task_type": "summarization",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 214.79,
+      "cost_usd": 2.1e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_004",
+      "task_type": "summarization",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 209.41,
+      "cost_usd": 1.8e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_005",
+      "task_type": "summarization",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 202.55,
+      "cost_usd": 2.6e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_006",
+      "task_type": "summarization",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 215.42,
+      "cost_usd": 2.7e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_001",
+      "task_type": "question_answering",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 205.5,
+      "cost_usd": 9e-06,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_002",
+      "task_type": "question_answering",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 211.4,
+      "cost_usd": 8e-06,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_003",
+      "task_type": "question_answering",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 215.51,
+      "cost_usd": 1.1e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_004",
+      "task_type": "question_answering",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 215.92,
+      "cost_usd": 9e-06,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_005",
+      "task_type": "question_answering",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 208.52,
+      "cost_usd": 1.4e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_006",
+      "task_type": "question_answering",
+      "model": "intelliroute-lite",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 205.53,
+      "cost_usd": 1.2e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_001",
+      "task_type": "coding",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 512.34,
+      "cost_usd": 7e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_002",
+      "task_type": "coding",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 510.74,
+      "cost_usd": 8.5e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_003",
+      "task_type": "coding",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 504.92,
+      "cost_usd": 6e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_004",
+      "task_type": "coding",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 508.65,
+      "cost_usd": 6.5e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_005",
+      "task_type": "coding",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 504.49,
+      "cost_usd": 9.5e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_006",
+      "task_type": "coding",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 503.07,
+      "cost_usd": 9e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_001",
+      "task_type": "reasoning",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 500.08,
+      "cost_usd": 8.5e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_002",
+      "task_type": "reasoning",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 514.18,
+      "cost_usd": 8.5e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_003",
+      "task_type": "reasoning",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 511.19,
+      "cost_usd": 8.5e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_004",
+      "task_type": "reasoning",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 502.66,
+      "cost_usd": 0.0001,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_005",
+      "task_type": "reasoning",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 515.46,
+      "cost_usd": 0.00018,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_006",
+      "task_type": "reasoning",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 512.11,
+      "cost_usd": 0.000125,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_001",
+      "task_type": "summarization",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 507.6,
+      "cost_usd": 8e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_002",
+      "task_type": "summarization",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 501.77,
+      "cost_usd": 9e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_003",
+      "task_type": "summarization",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 504.19,
+      "cost_usd": 0.000105,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_004",
+      "task_type": "summarization",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 505.62,
+      "cost_usd": 9e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_005",
+      "task_type": "summarization",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 511.29,
+      "cost_usd": 0.00013,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_006",
+      "task_type": "summarization",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 501.93,
+      "cost_usd": 0.000135,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_001",
+      "task_type": "question_answering",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 512.84,
+      "cost_usd": 4.5e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_002",
+      "task_type": "question_answering",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 500.72,
+      "cost_usd": 4e-05,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_003",
+      "task_type": "question_answering",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 500.72,
+      "cost_usd": 5.5e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_004",
+      "task_type": "question_answering",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 505.0,
+      "cost_usd": 4.5e-05,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_005",
+      "task_type": "question_answering",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 507.09,
+      "cost_usd": 7e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_006",
+      "task_type": "question_answering",
+      "model": "intelliroute-balanced",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 504.61,
+      "cost_usd": 6e-05,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_001",
+      "task_type": "coding",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1014.16,
+      "cost_usd": 0.00021,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_002",
+      "task_type": "coding",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1006.49,
+      "cost_usd": 0.000255,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_003",
+      "task_type": "coding",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1011.23,
+      "cost_usd": 0.00018,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_004",
+      "task_type": "coding",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1011.43,
+      "cost_usd": 0.000195,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_005",
+      "task_type": "coding",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1000.36,
+      "cost_usd": 0.000285,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "coding_006",
+      "task_type": "coding",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "syntax_validity",
+          "score": 0.0,
+          "weight": 0.4,
+          "explanation": "Invalid or unsupported Python code"
+        },
+        {
+          "name": "function_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Detected functions: []"
+        },
+        {
+          "name": "keyword_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required coding concepts matched"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1012.58,
+      "cost_usd": 0.00027,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_001",
+      "task_type": "reasoning",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1012.19,
+      "cost_usd": 0.000255,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_002",
+      "task_type": "reasoning",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1006.02,
+      "cost_usd": 0.000255,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_003",
+      "task_type": "reasoning",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1013.24,
+      "cost_usd": 0.000255,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_004",
+      "task_type": "reasoning",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1014.54,
+      "cost_usd": 0.0003,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_005",
+      "task_type": "reasoning",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1007.14,
+      "cost_usd": 0.00054,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "reasoning_006",
+      "task_type": "reasoning",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.6,
+          "explanation": "Normalized final answer comparison"
+        },
+        {
+          "name": "reasoning_concept_coverage",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Required reasoning concepts detected"
+        },
+        {
+          "name": "explanation_coverage",
+          "score": 0.0,
+          "weight": 0.15,
+          "explanation": "Expected answer token coverage"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1002.23,
+      "cost_usd": 0.000375,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_001",
+      "task_type": "summarization",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 999.87,
+      "cost_usd": 0.00024,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_002",
+      "task_type": "summarization",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 1012.98,
+      "cost_usd": 0.00027,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_003",
+      "task_type": "summarization",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 1007.48,
+      "cost_usd": 0.000315,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_004",
+      "task_type": "summarization",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 1008.1,
+      "cost_usd": 0.00027,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_005",
+      "task_type": "summarization",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 1003.21,
+      "cost_usd": 0.00039,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "summary_006",
+      "task_type": "summarization",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "information_coverage",
+          "score": 0.0,
+          "weight": 0.35,
+          "explanation": "Required information retained"
+        },
+        {
+          "name": "reference_relevance",
+          "score": 0.0,
+          "weight": 0.25,
+          "explanation": "Reference token precision"
+        },
+        {
+          "name": "conciseness",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Length efficiency adjusted for coverage"
+        },
+        {
+          "name": "repetition_control",
+          "score": 1.0,
+          "weight": 0.2,
+          "explanation": "Unique trigram ratio"
+        }
+      ],
+      "overall_score": 0.2,
+      "passed": false,
+      "latency_ms": 1001.99,
+      "cost_usd": 0.000405,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_001",
+      "task_type": "question_answering",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1000.56,
+      "cost_usd": 0.000135,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_002",
+      "task_type": "question_answering",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1008.24,
+      "cost_usd": 0.00012,
+      "simulated": true,
+      "difficulty": "easy",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_003",
+      "task_type": "question_answering",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1008.05,
+      "cost_usd": 0.000165,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_004",
+      "task_type": "question_answering",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1013.36,
+      "cost_usd": 0.000135,
+      "simulated": true,
+      "difficulty": "medium",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_005",
+      "task_type": "question_answering",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1014.18,
+      "cost_usd": 0.00021,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    },
+    {
+      "case_id": "qa_006",
+      "task_type": "question_answering",
+      "model": "intelliroute-pro",
+      "metrics": [
+        {
+          "name": "answer_correctness",
+          "score": 0.0,
+          "weight": 0.5,
+          "explanation": "Reference answer token F1"
+        },
+        {
+          "name": "concept_coverage",
+          "score": 0.0,
+          "weight": 0.3,
+          "explanation": "Required answer concepts detected"
+        },
+        {
+          "name": "answer_relevance",
+          "score": 0.0,
+          "weight": 0.2,
+          "explanation": "Reference answer token precision"
+        }
+      ],
+      "overall_score": 0.0,
+      "passed": false,
+      "latency_ms": 1009.31,
+      "cost_usd": 0.00018,
+      "simulated": true,
+      "difficulty": "hard",
+      "status": "completed"
+    }
+  ],
+  "benchmark_mode": "simulated",
+  "dataset_version": "agent_v1",
+  "generated_at": "2026-12-05T09:20:55.644928+00:00"
+}
