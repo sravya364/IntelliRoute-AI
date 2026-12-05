@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { Send, Route, Zap } from 'lucide-react'
 
 const strategies = [
@@ -118,6 +118,10 @@ export default function Playground({ routingOnly = false, onGenerated }) {
               <strong>{result.response.model}</strong>
             </div>
             <div>
+              <small>Executed version</small>
+              <strong>{result.response.version ?? 'Default runtime'}</strong>
+            </div>
+            <div>
               <small>Latency</small>
               <strong>{result.response.latency_ms} ms</strong>
             </div>
@@ -196,6 +200,49 @@ export default function Playground({ routingOnly = false, onGenerated }) {
         </>
       )}
 
+      {!!result?.runtime_monitoring?.length && (
+        <section className="panel">
+          <h3>Automatic runtime monitoring</h3>
+          <p className="muted">
+            Request-triggered monitoring of simulated providers.
+          </p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Version</th>
+                  <th>Status</th>
+                  <th>Observations</th>
+                  <th>Reliability</th>
+                  <th>Latency</th>
+                  <th>Rollback</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.runtime_monitoring.map(item => (
+                  <tr key={item.model}>
+                    <td>{item.model}</td>
+                    <td>{item.version ?? item.from_version ?? '-'}</td>
+                    <td>{item.status}</td>
+                    <td>{item.observations ?? '-'}</td>
+                    <td>{item.observed_reliability == null
+                      ? '-'
+                      : `${(item.observed_reliability * 100).toFixed(1)}%`}</td>
+                    <td>{item.observed_latency_ms == null
+                      ? '-'
+                      : `${item.observed_latency_ms.toFixed(2)} ms`}</td>
+                    <td>{item.rolled_back
+                      ? `Restored ${item.to_version}`
+                      : item.rolled_back === false ? 'No' : '-'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {result?.recovery && (
         <section className="panel">
           <h3>Provider execution history</h3>
@@ -204,6 +251,7 @@ export default function Playground({ routingOnly = false, onGenerated }) {
               <thead>
                 <tr>
                   <th>Model</th>
+                  <th>Version</th>
                   <th>Status</th>
                   <th>Latency</th>
                 </tr>
@@ -212,6 +260,7 @@ export default function Playground({ routingOnly = false, onGenerated }) {
                 {result.recovery.attempts.map((attempt, index) => (
                   <tr key={index}>
                     <td>{attempt.model}</td>
+                    <td>{attempt.version ?? 'Not recorded'}</td>
                     <td>{attempt.status}</td>
                     <td>{attempt.latency_ms} ms</td>
                   </tr>

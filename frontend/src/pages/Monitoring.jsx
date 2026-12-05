@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function Monitoring({ recoveryOnly = false }) {
   const [logs, setLogs] = useState([])
@@ -118,6 +118,7 @@ export default function Monitoring({ recoveryOnly = false }) {
               <tr>
                 <th>Timestamp</th>
                 <th>Model</th>
+                <th>Executed version</th>
                 <th>Status</th>
                 <th>Latency</th>
                 <th>Fallback</th>
@@ -131,6 +132,9 @@ export default function Monitoring({ recoveryOnly = false }) {
                 <tr key={log.request_id}>
                   <td>{new Date(log.timestamp).toLocaleString()}</td>
                   <td>{log.model}</td>
+                  <td>{log.attempts?.find(attempt =>
+                    attempt.status === 'success'
+                  )?.version ?? 'Not recorded'}</td>
                   <td className={log.status === 'success' ? 'success' : 'failed-text'}>
                     {log.status}
                   </td>
@@ -188,6 +192,7 @@ export default function Monitoring({ recoveryOnly = false }) {
               <thead>
                 <tr>
                   <th>Model</th>
+                  <th>Version</th>
                   <th>Status</th>
                   <th>Latency</th>
                   <th>Error</th>
@@ -197,6 +202,7 @@ export default function Monitoring({ recoveryOnly = false }) {
                 {(selected.attempts ?? []).map((attempt, index) => (
                   <tr key={index}>
                     <td>{attempt.model}</td>
+                    <td>{attempt.version ?? 'Not recorded'}</td>
                     <td>{attempt.status}</td>
                     <td>{attempt.latency_ms} ms</td>
                     <td>{attempt.error ?? '-'}</td>

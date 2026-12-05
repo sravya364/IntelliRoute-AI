@@ -11,6 +11,7 @@ class ProviderResponse:
     cost_usd: float
     latency_ms: float
     simulated: bool
+    version: str | None = None
 
 
 class BaseProvider(ABC):

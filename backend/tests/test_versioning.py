@@ -261,3 +261,27 @@ def test_audit_history():
     assert "activated" in actions
     assert "degradation_detected" in actions
     assert "automatic_rollback" in actions
+
+
+def test_unsupported_runtime_activation_blocked():
+
+    version = "unsupported-version"
+
+    assert register(version).status_code == 201
+    assert evaluate(version).status_code == 200
+
+    response = activate(version)
+
+    assert response.status_code == 409
+    assert active_version() is None
+
+
+@pytest.mark.parametrize(
+    "version",
+    ["v1", "v2", "v1.0.0", "v2.0.0"],
+)
+def test_supported_runtime_activation(version):
+
+    prepare_version(version)
+
+    assert active_version()["version"] == version

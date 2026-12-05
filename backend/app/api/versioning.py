@@ -1,4 +1,4 @@
-﻿from typing import Literal
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, ConfigDict
@@ -104,6 +104,15 @@ def evaluate(request: EvaluationRequest):
 
 @router.post("/activate")
 def activate(request: VersionRequest):
+
+    from backend.app.providers.runtime import VERSIONED_PROVIDERS
+
+    if (request.model, request.version) not in VERSIONED_PROVIDERS:
+        raise HTTPException(
+            status_code=409,
+            detail="No runtime configuration for this model version",
+        )
+
 
     return execute_operation(
         activate_version,

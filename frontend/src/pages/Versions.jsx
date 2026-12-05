@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function Versions() {
   const [model, setModel] = useState('intelliroute-lite')
@@ -98,8 +98,9 @@ export default function Versions() {
   return (
     <>
       <div className="notice">
-        Simulation registry. Evaluation metrics are manually supplied.
-        Registry activation does not yet switch the executing provider.
+        Simulated runtime version management. Initial evaluation metrics
+        are manually supplied. Activating a supported version changes provider
+        execution. Runtime reliability and latency are monitored after requests.
       </div>
 
       {error && <div className="error">{error}</div>}
@@ -125,9 +126,13 @@ export default function Versions() {
           <input
             value={version}
             onChange={event => setVersion(event.target.value)}
-            placeholder="v1.0.0"
+            placeholder="v1.0.0 or v2.0.0"
             maxLength={100}
           />
+
+          <p className="muted">
+            Supported runtime versions: v1.0.0, v2.0.0, v1 and v2.
+          </p>
 
           <label>Quality score (0 to 1)</label>
           <input type="number" min="0" max="1" step="0.01"
@@ -175,8 +180,18 @@ export default function Versions() {
       </section>
 
       <section className="panel">
-        <h3>Active registry version</h3>
-        <strong>{data?.active?.version ?? 'No active version'}</strong>
+        <h3>Active runtime version</h3>
+        <strong>{data?.active?.version ?? 'Default runtime'}</strong>
+        <p className="muted">
+          Previous version: {data?.active?.previous_version ?? 'None'}
+        </p>
+        <button
+          className="refresh"
+          disabled={busy}
+          onClick={() => load(model).catch(err => setError(err.message))}
+        >
+          Refresh runtime status
+        </button>
       </section>
 
       <section className="panel">

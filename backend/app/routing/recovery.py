@@ -1,7 +1,8 @@
 import asyncio
 import time
 
-from backend.app.providers.mock import PROVIDERS
+from dataclasses import replace
+from backend.app.providers.runtime import get_runtime_provider
 
 from backend.app.routing.fallback import (
     get_fallback_chain,
@@ -26,14 +27,17 @@ async def generate_with_fallback(
     for model in get_fallback_chain(primary_model):
 
         attempt_start = time.perf_counter()
+        version = None
 
         try:
-            provider = PROVIDERS[model]
+            provider, version = get_runtime_provider(model)
 
             response = await asyncio.wait_for(
                 provider.generate(prompt),
                 timeout=PROVIDER_TIMEOUT_SECONDS,
             )
+
+            response = replace(response, version=version)
 
         except Exception as exc:
 
@@ -48,6 +52,7 @@ async def generate_with_fallback(
                         2,
                     ),
                     error=type(exc).__name__,
+                    version=version,
                 )
             )
 
@@ -57,6 +62,7 @@ async def generate_with_fallback(
             ProviderAttempt(
                 model=model,
                 status="success",
+                version=version,
                 latency_ms=round(
                     (time.perf_counter() - attempt_start) * 1000,
                     2,

@@ -1,3 +1,5 @@
+from backend.app.versioning.observer import monitor_provider_attempts
+
 import json
 import time
 
@@ -78,6 +80,8 @@ async def generate_response(
             )
         )
 
+        monitor_provider_attempts(attempts)
+
         raise HTTPException(
             status_code=503,
             detail={
@@ -112,7 +116,10 @@ async def generate_response(
         )
     )
 
+    runtime_monitoring = monitor_provider_attempts(attempts)
+
     return {
+        "runtime_monitoring": runtime_monitoring,
         "request_id": request_id,
         "routing": asdict(decision),
         "optimization": optimization,
