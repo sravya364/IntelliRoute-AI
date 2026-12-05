@@ -1,3 +1,4 @@
+from backend.app.routing.policies import RoutingStrategy
 from fastapi import APIRouter
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -9,6 +10,9 @@ router = APIRouter(prefix="/api/v1", tags=["Generation"])
 
 
 class GenerateRequest(BaseModel):
+
+    strategy: RoutingStrategy | None = None
+
     model_config = ConfigDict(str_strip_whitespace=True)
 
     prompt: str = Field(min_length=1, max_length=20000)
@@ -16,7 +20,7 @@ class GenerateRequest(BaseModel):
 
 @router.post("/generate")
 async def generate(request: GenerateRequest):
-    return await generate_response(request.prompt)
+    return await generate_response(request.prompt, request.strategy)
 
 
 @router.get("/models")

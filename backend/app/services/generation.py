@@ -1,10 +1,12 @@
 import json
 import time
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from fastapi import HTTPException
 
 from backend.app.routing.router import route_prompt
+from backend.app.routing.decision import explain_routing
+from backend.app.routing.policies import RoutingStrategy
 from backend.app.routing.recovery import generate_with_fallback
 from backend.app.routing.recovery_schemas import AllProvidersFailedError
 
@@ -16,10 +18,30 @@ from backend.app.monitoring.schemas import (
 )
 
 
-async def generate_response(prompt: str):
+async def generate_response(
+    prompt: str,
+    strategy: RoutingStrategy | None = None,
+):
     request_id = create_request_id()
     timestamp = current_timestamp()
     decision = route_prompt(prompt)
+    optimization = None
+
+    if strategy is not None:
+        try:
+            optimization = explain_routing(prompt, strategy)
+
+        except (ValueError, OSError, KeyError) as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="Routing profiles unavailable",
+            ) from exc
+
+        decision = replace(
+            decision,
+            model=optimization["selected_model"],
+            reason=optimization["selection_reason"],
+        )
     start = time.perf_counter()
 
     try:
@@ -93,6 +115,7 @@ async def generate_response(prompt: str):
     return {
         "request_id": request_id,
         "routing": asdict(decision),
+        "optimization": optimization,
         "response": asdict(response),
         "recovery": {
             "primary_model": recovery.primary_model,

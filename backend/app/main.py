@@ -49,3 +49,8 @@ app.include_router(monitoring_router)
 from backend.app.api.agents import router as agents_router
 
 app.include_router(agents_router)
+
+
+from backend.app.api.routing import router as routing_router
+
+app.include_router(routing_router)
