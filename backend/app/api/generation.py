@@ -1,10 +1,8 @@
-from dataclasses import asdict
-
 from fastapi import APIRouter
 from pydantic import BaseModel, Field, ConfigDict
 
-from backend.app.routing.router import route_prompt
 from backend.app.providers.mock import PROVIDERS
+from backend.app.services.generation import generate_response
 
 
 router = APIRouter(prefix="/api/v1", tags=["Generation"])
@@ -18,16 +16,7 @@ class GenerateRequest(BaseModel):
 
 @router.post("/generate")
 async def generate(request: GenerateRequest):
-    decision = route_prompt(request.prompt)
-
-    provider = PROVIDERS[decision.model]
-
-    response = await provider.generate(request.prompt)
-
-    return {
-        "routing": asdict(decision),
-        "response": asdict(response)
-    }
+    return await generate_response(request.prompt)
 
 
 @router.get("/models")

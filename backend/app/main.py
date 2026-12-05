@@ -38,3 +38,9 @@ async def health():
 from backend.app.api.generation import router as generation_router
 
 app.include_router(generation_router)
+
+from backend.app.monitoring.database import initialize_database
+from backend.app.api.monitoring import router as monitoring_router
+
+initialize_database()
+app.include_router(monitoring_router)

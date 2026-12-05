@@ -33,3 +33,11 @@ Thumbs.db
 # Local database
 *.db
 *.sqlite3
+
+# Local monitoring databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
