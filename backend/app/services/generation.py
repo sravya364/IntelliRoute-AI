@@ -1,5 +1,7 @@
 from backend.app.versioning.observer import monitor_provider_attempts
 
+from backend.app.core.config import settings
+
 import json
 import time
 
@@ -71,7 +73,7 @@ async def generate_response(
                     (time.perf_counter() - start) * 1000, 2
                 ),
                 status="failed",
-                simulated=True,
+                simulated=settings.provider_mode == "mock",
                 error=type(exc).__name__,
                 primary_model=decision.model,
                 fallback_used=len(attempts) > 1,

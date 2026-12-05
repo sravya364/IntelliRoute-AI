@@ -1,0 +1,31 @@
+﻿from backend.app.core.config import settings
+from backend.app.providers.mock import PROVIDERS
+from backend.app.providers.ollama import OllamaProvider
+
+
+def get_providers(mode=None):
+
+    mode = mode or settings.provider_mode
+
+    if mode == "mock":
+        return PROVIDERS
+
+    if mode == "ollama":
+
+        model_mapping = {
+            "intelliroute-lite": settings.ollama_lite_model,
+            "intelliroute-balanced": settings.ollama_balanced_model,
+            "intelliroute-pro": settings.ollama_pro_model,
+        }
+
+        return {
+            name: OllamaProvider(
+                model=name,
+                ollama_model=ollama_model,
+                base_url=settings.ollama_base_url,
+                timeout=settings.ollama_timeout,
+            )
+            for name, ollama_model in model_mapping.items()
+        }
+
+    raise ValueError(f"Unsupported provider mode: {mode}")

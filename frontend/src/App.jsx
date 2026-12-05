@@ -143,8 +143,11 @@ function App() {
         </header>
 
         <div className="notice">
-          Development environment. Current provider results and costs
-          are simulated, not real LLM performance.
+          {health?.provider_mode === 'mock'
+            ? 'Simulation mode. Provider results and costs are simulated, not real LLM performance.'
+            : health?.provider_mode === 'ollama'
+              ? 'Local LLM mode. Monitoring displays real-mode requests. Evaluation benchmarks and version management remain simulated.'
+              : 'Provider mode unavailable.'}
         </div>
 
         {error && <div className="error">{error}</div>}
@@ -159,7 +162,8 @@ function App() {
                 value={`${analytics.success_rate}%`} icon={ShieldCheck} />
               <Metric label="Average latency"
                 value={`${analytics.average_latency_ms ?? 0} ms`} icon={Zap} />
-              <Metric label="Simulated cost"
+              <Metric label={analytics.analytics_mode === 'real'
+                  ? 'External API cost' : 'Simulated cost'}
                 value={`$${analytics.total_cost_usd.toFixed(6)}`}
                 icon={DollarSign} />
             </section>
@@ -210,7 +214,8 @@ function App() {
                       <th>Requests</th>
                       <th>Latency</th>
                       <th>Success rate</th>
-                      <th>Simulated cost</th>
+                      <th>{analytics.analytics_mode === 'real'
+                        ? 'External API cost' : 'Simulated cost'}</th>
                     </tr>
                   </thead>
                   <tbody>

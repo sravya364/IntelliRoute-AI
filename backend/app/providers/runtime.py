@@ -1,6 +1,8 @@
 from backend.app.providers.mock import MockProvider, PROVIDERS
 from backend.app.monitoring.database import get_connection
 from contextlib import closing
+from backend.app.core.config import settings
+from backend.app.providers.factory import get_providers
 
 
 VERSIONED_PROVIDERS = {
@@ -20,6 +22,9 @@ VERSIONED_PROVIDERS = {
 
 
 def get_runtime_provider(model):
+    if settings.provider_mode != "mock":
+        return get_providers()[model], None
+
     with closing(get_connection()) as connection:
         active = connection.execute("""
             SELECT a.version, v.simulated, v.status

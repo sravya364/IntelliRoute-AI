@@ -1,4 +1,7 @@
 import asyncio
+import httpx
+
+from backend.app.core.config import settings
 import time
 
 from dataclasses import replace
@@ -34,7 +37,11 @@ async def generate_with_fallback(
 
             response = await asyncio.wait_for(
                 provider.generate(prompt),
-                timeout=PROVIDER_TIMEOUT_SECONDS,
+                timeout=(
+                    settings.ollama_timeout
+                    if settings.provider_mode == "ollama"
+                    else PROVIDER_TIMEOUT_SECONDS
+                ),
             )
 
             response = replace(response, version=version)
@@ -45,7 +52,7 @@ async def generate_with_fallback(
                 ProviderAttempt(
                     model=model,
                     status="timeout" if isinstance(
-                        exc, TimeoutError
+                        exc, (TimeoutError, httpx.TimeoutException)
                     ) else "failed",
                     latency_ms=round(
                         (time.perf_counter() - attempt_start) * 1000,

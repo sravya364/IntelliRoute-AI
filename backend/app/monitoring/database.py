@@ -91,13 +91,24 @@ def save_request_log(log: RequestLog):
             """, asdict(log))
 
 
-def get_request_logs(limit: int = 100):
+def get_request_logs(limit: int = 100, simulated=None):
+    condition = (
+        "" if simulated is None
+        else "WHERE simulated = ?"
+    )
+
+    parameters = (
+        (limit,) if simulated is None
+        else (int(simulated), limit)
+    )
+
     with closing(get_connection()) as connection:
-        rows = connection.execute("""
+        rows = connection.execute(f"""
             SELECT * FROM request_logs
+            {condition}
             ORDER BY timestamp DESC
             LIMIT ?
-        """, (limit,)).fetchall()
+        """, parameters).fetchall()
 
         results = []
 

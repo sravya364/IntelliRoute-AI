@@ -71,7 +71,8 @@ export default function Monitoring({ recoveryOnly = false }) {
         ['Input tokens', analytics?.total_input_tokens ?? 0],
         ['Output tokens', analytics?.total_output_tokens ?? 0],
         ['Average latency', `${analytics?.average_latency_ms ?? 0} ms`],
-        ['Simulated cost', `$${(analytics?.total_cost_usd ?? 0).toFixed(6)}`],
+        [analytics?.analytics_mode === 'real'
+          ? 'External API cost' : 'Simulated cost', `$${(analytics?.total_cost_usd ?? 0).toFixed(6)}`],
       ]
 
   return (
@@ -92,7 +93,8 @@ export default function Monitoring({ recoveryOnly = false }) {
         <h3>{recoveryOnly ? 'Failure and recovery history' : 'Request history'}</h3>
 
         <p className="muted">
-          Latest 100 requests. Select a request to inspect its provider attempts.
+          Latest 100 requests for the current provider mode.
+          Select a request to inspect its provider attempts.
         </p>
 
         <div className="filter-bar">

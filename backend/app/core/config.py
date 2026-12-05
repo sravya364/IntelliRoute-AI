@@ -7,6 +7,12 @@ class Settings(BaseSettings):
     environment: str = "development"
     provider_mode: str = "mock"
 
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_timeout: float = 120.0
+    ollama_lite_model: str = "qwen2.5:0.5b"
+    ollama_balanced_model: str = "qwen2.5:1.5b"
+    ollama_pro_model: str = "qwen2.5:3b"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore"

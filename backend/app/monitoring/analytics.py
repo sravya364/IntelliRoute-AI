@@ -4,9 +4,18 @@ from contextlib import closing
 from backend.app.monitoring.database import get_connection
 
 
-def get_analytics():
+def get_analytics(simulated=None):
+    condition = (
+        "" if simulated is None
+        else "WHERE simulated = ?"
+    )
+    parameters = (
+        () if simulated is None
+        else (int(simulated),)
+    )
+
     with closing(get_connection()) as connection:
-        summary = connection.execute("""
+        summary = connection.execute(f"""
             SELECT
                 COUNT(*) AS total_requests,
                 SUM(CASE WHEN status = 'success'
@@ -18,9 +27,10 @@ def get_analytics():
                 COALESCE(SUM(input_tokens), 0) AS input_tokens,
                 COALESCE(SUM(output_tokens), 0) AS output_tokens
             FROM request_logs
-        """).fetchone()
+            {condition}
+        """, parameters).fetchone()
 
-        models = connection.execute("""
+        models = connection.execute(f"""
             SELECT
                 model,
                 simulated,
@@ -30,9 +40,10 @@ def get_analytics():
                 SUM(CASE WHEN status = 'success'
                     THEN 1 ELSE 0 END) AS successful_requests
             FROM request_logs
+            {condition}
             GROUP BY model, simulated
             ORDER BY requests DESC, model
-        """).fetchall()
+        """, parameters).fetchall()
 
     total = summary["total_requests"]
     successful = summary["successful_requests"] or 0
@@ -71,18 +82,28 @@ def get_analytics():
             summary["input_tokens"] + summary["output_tokens"]
         ),
         "model_usage": model_usage,
-        "recovery": get_recovery_analytics(),
+        "recovery": get_recovery_analytics(simulated),
     }
 
 
 
-def get_recovery_analytics():
+def get_recovery_analytics(simulated=None):
+    condition = (
+        "" if simulated is None
+        else "WHERE simulated = ?"
+    )
+    parameters = (
+        () if simulated is None
+        else (int(simulated),)
+    )
+
     with closing(get_connection()) as connection:
-        rows = connection.execute("""
+        rows = connection.execute(f"""
             SELECT status, fallback_used,
                    latency_ms, attempts_json
             FROM request_logs
-        """).fetchall()
+            {condition}
+        """, parameters).fetchall()
 
     tracked_requests = 0
     fallback_requests = 0

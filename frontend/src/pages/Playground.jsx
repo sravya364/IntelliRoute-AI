@@ -126,7 +126,8 @@ export default function Playground({ routingOnly = false, onGenerated }) {
               <strong>{result.response.latency_ms} ms</strong>
             </div>
             <div>
-              <small>Simulated cost</small>
+              <small>{result.response.simulated
+                ? 'Simulated cost' : 'External API cost'}</small>
               <strong>${result.response.cost_usd.toFixed(6)}</strong>
             </div>
             <div>
@@ -157,7 +158,7 @@ export default function Playground({ routingOnly = false, onGenerated }) {
               </div>
               <div>
                 <small>Selection score</small>
-                <strong>{decision.selection_score}</strong>
+                <strong>{decision.selection_score ?? 'Not benchmarked'}</strong>
               </div>
             </div>
 

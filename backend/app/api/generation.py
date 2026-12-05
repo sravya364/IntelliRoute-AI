@@ -2,7 +2,8 @@ from backend.app.routing.policies import RoutingStrategy
 from fastapi import APIRouter
 from pydantic import BaseModel, Field, ConfigDict
 
-from backend.app.providers.mock import PROVIDERS
+from backend.app.providers.factory import get_providers
+from backend.app.core.config import settings
 from backend.app.services.generation import generate_response
 
 
@@ -26,6 +27,6 @@ async def generate(request: GenerateRequest):
 @router.get("/models")
 async def list_models():
     return {
-        "mode": "mock",
-        "models": list(PROVIDERS.keys())
+        "mode": settings.provider_mode,
+        "models": list(get_providers().keys())
     }

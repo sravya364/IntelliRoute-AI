@@ -1,4 +1,5 @@
-﻿from dataclasses import asdict
+from dataclasses import asdict
+from backend.app.core.config import settings
 
 from backend.app.agents.classifier import classify_task
 from backend.app.routing.router import route_prompt
@@ -20,6 +21,25 @@ def explain_routing(
     classification = classify_task(prompt)
 
     baseline = route_prompt(prompt)
+
+    if settings.provider_mode == "ollama":
+        return {
+            "strategy": strategy.value,
+            "task_type": classification.task_type.value,
+            "classification_reason": classification.reason,
+            "complexity": baseline.complexity,
+            "baseline_model": baseline.model,
+            "selected_model": baseline.model,
+            "selection_score": None,
+            "selection_reason": (
+                "Complexity-based routing is used until "
+                "real benchmark profiles are available."
+            ),
+            "weights": asdict(ROUTING_POLICIES[strategy]),
+            "rankings": [],
+            "profiles": [],
+            "simulated": False,
+        }
 
     profiles = load_adaptive_profiles(
         classification.task_type.value
