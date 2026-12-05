@@ -1,0 +1,36 @@
+from fastapi import FastAPI
+from backend.app.core.config import settings
+
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    description=(
+        "Intelligent Multi-LLM Gateway with LLMOps, "
+        "Auto-Routing and Agent Evaluations"
+    )
+)
+
+
+@app.get("/")
+async def root():
+    return {
+        "project": settings.app_name,
+        "version": settings.app_version,
+        "message": "Welcome to IntelliRoute AI",
+        "modules": [
+            "LLMOps",
+            "Auto-Routing",
+            "Agent Evaluations"
+        ]
+    }
+
+
+@app.get("/health")
+async def health():
+    return {
+        "status": "ok",
+        "service": settings.app_name,
+        "environment": settings.environment,
+        "provider_mode": settings.provider_mode
+    }
