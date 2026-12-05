@@ -1,3 +1,4 @@
+import json
 from contextlib import closing
 
 from backend.app.monitoring.database import get_connection
@@ -70,4 +71,67 @@ def get_analytics():
             summary["input_tokens"] + summary["output_tokens"]
         ),
         "model_usage": model_usage,
+        "recovery": get_recovery_analytics(),
+    }
+
+
+
+def get_recovery_analytics():
+    with closing(get_connection()) as connection:
+        rows = connection.execute("""
+            SELECT status, fallback_used,
+                   latency_ms, attempts_json
+            FROM request_logs
+        """).fetchall()
+
+    tracked_requests = 0
+    fallback_requests = 0
+    recovered_requests = 0
+    unrecoverable_requests = 0
+    provider_failures = 0
+    provider_timeouts = 0
+    total_attempts = 0
+    recovery_latencies = []
+
+    for row in rows:
+        attempts = json.loads(row["attempts_json"])
+
+        if not attempts:
+            continue
+
+        tracked_requests += 1
+        total_attempts += len(attempts)
+
+        for attempt in attempts:
+            if attempt["status"] == "failed":
+                provider_failures += 1
+
+            elif attempt["status"] == "timeout":
+                provider_timeouts += 1
+
+        if row["fallback_used"]:
+            fallback_requests += 1
+
+            if row["status"] == "success":
+                recovered_requests += 1
+                recovery_latencies.append(row["latency_ms"])
+
+            elif row["status"] == "failed":
+                unrecoverable_requests += 1
+
+    return {
+        "tracked_requests": tracked_requests,
+        "legacy_requests": len(rows) - tracked_requests,
+        "fallback_requests": fallback_requests,
+        "recovered_requests": recovered_requests,
+        "unrecoverable_requests": unrecoverable_requests,
+        "recovery_rate": round(
+            recovered_requests / fallback_requests * 100, 2
+        ) if fallback_requests else 0.0,
+        "provider_failures": provider_failures,
+        "provider_timeouts": provider_timeouts,
+        "total_provider_attempts": total_attempts,
+        "average_recovery_latency_ms": round(
+            sum(recovery_latencies) / len(recovery_latencies), 2
+        ) if recovery_latencies else 0.0,
     }

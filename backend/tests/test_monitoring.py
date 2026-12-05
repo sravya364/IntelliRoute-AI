@@ -68,35 +68,83 @@ def test_invalid_log_limit():
     assert response.status_code == 422
 
 
-def test_provider_failure_is_logged(monkeypatch):
+
+def test_provider_failure_is_recovered(monkeypatch):
     async def failing_generate(prompt):
         raise RuntimeError("Simulated provider failure")
 
     monkeypatch.setattr(
         PROVIDERS["intelliroute-lite"],
         "generate",
-        failing_generate
+        failing_generate,
     )
 
-    failure_client = TestClient(
-        app,
-        raise_server_exceptions=False
-    )
-
-    response = failure_client.post(
+    response = client.post(
         "/api/v1/generate",
-        json={"prompt": "What is Python?"}
+        json={"prompt": "What is Python?"},
     )
 
-    assert response.status_code == 500
+    assert response.status_code == 200
 
-    logs = client.get(
-        "/api/v1/monitoring/logs"
+    data = response.json()
+    recovery = data["recovery"]
+
+    assert recovery["fallback_used"] is True
+    assert recovery["primary_model"] == "intelliroute-lite"
+    assert recovery["selected_model"] == "intelliroute-balanced"
+    assert recovery["attempt_count"] == 2
+
+    logs = client.get("/api/v1/monitoring/logs").json()
+    record = logs["logs"][0]
+
+    assert record["request_id"] == data["request_id"]
+    assert record["status"] == "success"
+    assert record["fallback_used"] is True
+    assert record["attempt_count"] == 2
+    assert record["attempts"][0]["status"] == "failed"
+    assert record["attempts"][1]["status"] == "success"
+
+    analytics = client.get(
+        "/api/v1/monitoring/analytics"
     ).json()
 
+    assert analytics["successful_requests"] == 1
+    assert analytics["failed_requests"] == 0
+
+
+def test_all_provider_failures_are_logged(monkeypatch):
+    async def failing_generate(prompt):
+        raise RuntimeError("Simulated provider failure")
+
+    for provider in PROVIDERS.values():
+        monkeypatch.setattr(
+            provider,
+            "generate",
+            failing_generate,
+        )
+
+    response = client.post(
+        "/api/v1/generate",
+        json={"prompt": "What is Python?"},
+    )
+
+    assert response.status_code == 503
+
+    logs = client.get("/api/v1/monitoring/logs").json()
+
     assert logs["count"] == 1
-    assert logs["logs"][0]["status"] == "failed"
-    assert logs["logs"][0]["error"] == "RuntimeError"
+
+    record = logs["logs"][0]
+
+    assert record["status"] == "failed"
+    assert record["error"] == "AllProvidersFailedError"
+    assert record["attempt_count"] == 3
+    assert record["fallback_used"] is True
+
+    assert all(
+        attempt["status"] == "failed"
+        for attempt in record["attempts"]
+    )
 
     analytics = client.get(
         "/api/v1/monitoring/analytics"
@@ -104,3 +152,23 @@ def test_provider_failure_is_logged(monkeypatch):
 
     assert analytics["failed_requests"] == 1
     assert analytics["success_rate"] == 0
+
+
+def test_normal_request_recovery_metadata():
+    response = client.post(
+        "/api/v1/generate",
+        json={"prompt": "What is Python?"},
+    )
+
+    assert response.status_code == 200
+
+    recovery = response.json()["recovery"]
+
+    assert recovery["fallback_used"] is False
+    assert recovery["attempt_count"] == 1
+    assert recovery["attempts"][0]["status"] == "success"
+
+    logs = client.get("/api/v1/monitoring/logs").json()
+
+    assert logs["logs"][0]["fallback_used"] is False
+    assert logs["logs"][0]["attempt_count"] == 1

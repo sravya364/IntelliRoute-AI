@@ -1,4 +1,6 @@
+import json
 import sqlite3
+
 from pathlib import Path
 from dataclasses import asdict
 from contextlib import closing
@@ -19,6 +21,8 @@ def get_connection():
 def initialize_database():
     with closing(get_connection()) as connection:
         with connection:
+            connection.execute("BEGIN IMMEDIATE")
+
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS request_logs (
                     request_id TEXT PRIMARY KEY,
@@ -35,6 +39,27 @@ def initialize_database():
                 )
             """)
 
+            existing_columns = {
+                row["name"]
+                for row in connection.execute(
+                    "PRAGMA table_info(request_logs)"
+                )
+            }
+
+            new_columns = {
+                "primary_model": "TEXT",
+                "fallback_used": "INTEGER NOT NULL DEFAULT 0",
+                "attempt_count": "INTEGER NOT NULL DEFAULT 1",
+                "attempts_json": "TEXT NOT NULL DEFAULT '[]'",
+            }
+
+            for name, definition in new_columns.items():
+                if name not in existing_columns:
+                    connection.execute(
+                        f"ALTER TABLE request_logs "
+                        f"ADD COLUMN {name} {definition}"
+                    )
+
 
 def save_request_log(log: RequestLog):
     with closing(get_connection()) as connection:
@@ -45,14 +70,18 @@ def save_request_log(log: RequestLog):
                     complexity, input_tokens,
                     output_tokens, cost_usd,
                     latency_ms, status,
-                    simulated, error
+                    simulated, error,
+                    primary_model, fallback_used,
+                    attempt_count, attempts_json
                 )
                 VALUES (
                     :request_id, :timestamp, :model,
                     :complexity, :input_tokens,
                     :output_tokens, :cost_usd,
                     :latency_ms, :status,
-                    :simulated, :error
+                    :simulated, :error,
+                    :primary_model, :fallback_used,
+                    :attempt_count, :attempts_json
                 )
             """, asdict(log))
 
@@ -69,7 +98,16 @@ def get_request_logs(limit: int = 100):
 
         for row in rows:
             record = dict(row)
+
             record["simulated"] = bool(record["simulated"])
+            record["fallback_used"] = bool(
+                record["fallback_used"]
+            )
+
+            record["attempts"] = json.loads(
+                record.pop("attempts_json")
+            )
+
             results.append(record)
 
         return results

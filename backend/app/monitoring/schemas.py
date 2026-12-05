@@ -16,6 +16,10 @@ class RequestLog:
     status: str
     simulated: bool
     error: str | None = None
+    primary_model: str | None = None
+    fallback_used: bool = False
+    attempt_count: int = 1
+    attempts_json: str = "[]"
 
 
 def create_request_id() -> str:

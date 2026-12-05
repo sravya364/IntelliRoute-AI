@@ -1,8 +1,13 @@
+import json
 import time
+
 from dataclasses import asdict
+from fastapi import HTTPException
 
 from backend.app.routing.router import route_prompt
-from backend.app.providers.mock import PROVIDERS
+from backend.app.routing.recovery import generate_with_fallback
+from backend.app.routing.recovery_schemas import AllProvidersFailedError
+
 from backend.app.monitoring.database import save_request_log
 from backend.app.monitoring.schemas import (
     RequestLog,
@@ -18,10 +23,17 @@ async def generate_response(prompt: str):
     start = time.perf_counter()
 
     try:
-        provider = PROVIDERS[decision.model]
-        response = await provider.generate(prompt)
+        recovery = await generate_with_fallback(
+            prompt=prompt,
+            primary_model=decision.model,
+        )
 
-    except Exception as exc:
+    except AllProvidersFailedError as exc:
+        attempts = [
+            asdict(attempt)
+            for attempt in exc.attempts
+        ]
+
         save_request_log(
             RequestLog(
                 request_id=request_id,
@@ -37,9 +49,27 @@ async def generate_response(prompt: str):
                 status="failed",
                 simulated=True,
                 error=type(exc).__name__,
+                primary_model=decision.model,
+                fallback_used=len(attempts) > 1,
+                attempt_count=len(attempts),
+                attempts_json=json.dumps(attempts),
             )
         )
-        raise
+
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "message": "All available providers failed",
+                "request_id": request_id,
+            },
+        ) from exc
+
+    response = recovery.response
+
+    attempts = [
+        asdict(attempt)
+        for attempt in recovery.attempts
+    ]
 
     save_request_log(
         RequestLog(
@@ -50,9 +80,13 @@ async def generate_response(prompt: str):
             input_tokens=response.input_tokens,
             output_tokens=response.output_tokens,
             cost_usd=response.cost_usd,
-            latency_ms=response.latency_ms,
+            latency_ms=recovery.total_latency_ms,
             status="success",
             simulated=response.simulated,
+            primary_model=decision.model,
+            fallback_used=recovery.fallback_used,
+            attempt_count=len(attempts),
+            attempts_json=json.dumps(attempts),
         )
     )
 
@@ -60,4 +94,12 @@ async def generate_response(prompt: str):
         "request_id": request_id,
         "routing": asdict(decision),
         "response": asdict(response),
+        "recovery": {
+            "primary_model": recovery.primary_model,
+            "selected_model": recovery.selected_model,
+            "fallback_used": recovery.fallback_used,
+            "total_latency_ms": recovery.total_latency_ms,
+            "attempt_count": len(attempts),
+            "attempts": attempts,
+        },
     }
