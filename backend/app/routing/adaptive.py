@@ -91,12 +91,16 @@ def get_provider_statistics(simulated=True):
     return results
 
 
-def load_adaptive_profiles(task_type=None):
+def load_adaptive_profiles(task_type=None, mode="simulated"):
 
-    profiles = load_model_profiles(task_type)
+    profiles = (
+        load_model_profiles(task_type)
+        if mode == "simulated"
+        else load_model_profiles(task_type, mode=mode)
+    )
 
     statistics = get_provider_statistics(
-        simulated=True
+        simulated=(mode == "simulated")
     )
 
     updated_profiles = []

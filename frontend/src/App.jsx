@@ -146,7 +146,7 @@ function App() {
           {health?.provider_mode === 'mock'
             ? 'Simulation mode. Provider results and costs are simulated, not real LLM performance.'
             : health?.provider_mode === 'ollama'
-              ? 'Local LLM mode. Monitoring displays real-mode requests. Evaluation benchmarks and version management remain simulated.'
+              ? 'Local LLM mode. Monitoring displays real-mode requests. Evaluation benchmarks use real local LLM results. Version management remains simulated.'
               : 'Provider mode unavailable.'}
         </div>
 

@@ -40,7 +40,15 @@ def test_ollama_model_listing(ollama_mode):
     assert len(response.json()["models"]) == 3
 
 
-def test_ollama_generation_pipeline(ollama_mode):
+def test_ollama_generation_pipeline(ollama_mode, monkeypatch):
+
+    def missing_profiles(*args, **kwargs):
+        raise FileNotFoundError("Real benchmark unavailable")
+
+    monkeypatch.setattr(
+        "backend.app.routing.decision.load_adaptive_profiles",
+        missing_profiles,
+    )
 
     with patch(
         "httpx.AsyncClient.post",
@@ -134,3 +142,100 @@ def test_all_ollama_providers_fail(ollama_mode):
     assert logs["logs"][0]["status"] == "failed"
     assert logs["logs"][0]["simulated"] is False
     assert logs["logs"][0]["attempt_count"] == 3
+
+
+def test_real_benchmark_driven_routing(ollama_mode, monkeypatch):
+
+    from backend.app.routing.optimizer import ModelProfile
+
+    def real_profiles(task_type=None, mode="simulated"):
+        assert mode == "real"
+
+        return [
+            ModelProfile(
+                model="intelliroute-lite",
+                quality=0.40,
+                cost_usd=0.0,
+                latency_ms=3000.0,
+                reliability=1.0,
+                simulated=False,
+            ),
+            ModelProfile(
+                model="intelliroute-balanced",
+                quality=0.90,
+                cost_usd=0.0,
+                latency_ms=6000.0,
+                reliability=1.0,
+                simulated=False,
+            ),
+        ]
+
+    monkeypatch.setattr(
+        "backend.app.routing.decision.load_adaptive_profiles",
+        real_profiles,
+    )
+
+    with patch(
+        "httpx.AsyncClient.post",
+        new_callable=AsyncMock,
+    ) as post:
+
+        post.return_value = ollama_response()
+
+        response = client.post(
+            "/api/v1/generate",
+            json={
+                "prompt": "Explain Docker",
+                "strategy": "performance",
+            },
+        )
+
+    assert response.status_code == 200
+
+    data = response.json()
+    optimization = data["optimization"]
+
+    assert optimization["simulated"] is False
+    assert len(optimization["rankings"]) == 2
+    assert optimization["selection_score"] is not None
+    assert optimization["selected_model"] == "intelliroute-balanced"
+    assert data["response"]["model"] == "intelliroute-balanced"
+    assert data["response"]["simulated"] is False
+
+def test_disabled_provider_skipped(ollama_mode, monkeypatch):
+
+    monkeypatch.setattr(
+        settings,
+        "ollama_enabled_models",
+        "intelliroute-lite,intelliroute-balanced",
+    )
+
+    with patch(
+        "httpx.AsyncClient.post",
+        new_callable=AsyncMock,
+    ) as post:
+
+        post.side_effect = [
+            httpx.ReadTimeout("Provider timeout"),
+            ollama_response(),
+        ]
+
+        response = client.post(
+            "/api/v1/generate",
+            json={"prompt": "Explain Docker"},
+        )
+
+    assert response.status_code == 200
+
+    recovery = response.json()["recovery"]
+
+    assert recovery["fallback_used"] is True
+    assert recovery["attempt_count"] == 2
+
+    assert [
+        attempt["model"]
+        for attempt in recovery["attempts"]
+    ] == [
+        "intelliroute-balanced",
+        "intelliroute-lite",
+    ]

@@ -18,6 +18,15 @@ def get_providers(mode=None):
             "intelliroute-pro": settings.ollama_pro_model,
         }
 
+        enabled = {
+            name.strip()
+            for name in settings.ollama_enabled_models.split(",")
+            if name.strip()
+        }
+
+        if not enabled or not enabled.issubset(model_mapping):
+            raise ValueError("Invalid enabled Ollama models")
+
         return {
             name: OllamaProvider(
                 model=name,
@@ -26,6 +35,7 @@ def get_providers(mode=None):
                 timeout=settings.ollama_timeout,
             )
             for name, ollama_model in model_mapping.items()
+            if name in enabled
         }
 
     raise ValueError(f"Unsupported provider mode: {mode}")

@@ -40,7 +40,7 @@ def summarize_results(results):
     }
 
 
-async def run_agent_benchmark(cases=None, providers=None):
+async def run_agent_benchmark(cases=None, providers=None, timeout=10.0):
 
     if cases is None:
         cases = load_agent_cases()
@@ -60,7 +60,7 @@ async def run_agent_benchmark(cases=None, providers=None):
             try:
                 response = await asyncio.wait_for(
                     provider.generate(case.prompt),
-                    timeout=10.0,
+                    timeout=timeout,
                 )
 
                 evaluation = evaluate_agent_response(

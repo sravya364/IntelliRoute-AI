@@ -38,3 +38,32 @@ def test_ollama_model_mapping():
 def test_invalid_provider_mode():
     with pytest.raises(ValueError):
         get_providers("invalid")
+
+def test_disabled_ollama_model_excluded(monkeypatch):
+    from backend.app.core.config import settings
+
+    monkeypatch.setattr(
+        settings,
+        "ollama_enabled_models",
+        "intelliroute-lite,intelliroute-balanced",
+    )
+
+    providers = get_providers("ollama")
+
+    assert set(providers) == {
+        "intelliroute-lite",
+        "intelliroute-balanced",
+    }
+
+
+def test_invalid_enabled_models(monkeypatch):
+    from backend.app.core.config import settings
+
+    monkeypatch.setattr(
+        settings,
+        "ollama_enabled_models",
+        "unknown-model",
+    )
+
+    with pytest.raises(ValueError):
+        get_providers("ollama")

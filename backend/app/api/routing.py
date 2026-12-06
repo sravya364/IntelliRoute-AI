@@ -1,4 +1,5 @@
 ﻿from fastapi import APIRouter, HTTPException
+from backend.app.core.config import settings
 
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -65,7 +66,11 @@ def get_strategies():
 @router.get("/provider-statistics")
 def get_statistics():
 
+    simulated = settings.provider_mode == "mock"
+
     return {
-        "simulated": True,
-        "providers": get_provider_statistics(),
+        "simulated": simulated,
+        "providers": get_provider_statistics(
+            simulated=simulated
+        ),
     }

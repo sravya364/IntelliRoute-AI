@@ -2,6 +2,7 @@ import asyncio
 import httpx
 
 from backend.app.core.config import settings
+from backend.app.providers.factory import get_providers
 import time
 
 from dataclasses import replace
@@ -29,7 +30,16 @@ async def generate_with_fallback(
     attempts = []
     request_start = time.perf_counter()
 
+    available = (
+        set(get_providers())
+        if settings.provider_mode == "ollama"
+        else None
+    )
+
     for model in get_fallback_chain(primary_model):
+
+        if available is not None and model not in available:
+            continue
 
         attempt_start = time.perf_counter()
         version = None

@@ -126,3 +126,47 @@ def test_other_models_remain_unchanged(monkeypatch):
         if profile.model != "intelliroute-lite":
 
             assert find_model(updated, profile.model) == profile
+
+def test_real_adaptive_profiles(monkeypatch):
+    from backend.app.routing.optimizer import ModelProfile
+
+    baseline = ModelProfile(
+        model="intelliroute-lite",
+        quality=0.65,
+        cost_usd=0.0,
+        latency_ms=6000.0,
+        reliability=1.0,
+        simulated=False,
+    )
+
+    def real_profiles(task_type=None, mode="simulated"):
+        assert mode == "real"
+        return [baseline]
+
+    def real_statistics(simulated=True):
+        assert simulated is False
+        return {
+            "intelliroute-lite": make_statistics(
+                10, 8, 4500.0
+            )
+        }
+
+    monkeypatch.setattr(
+        adaptive, "load_model_profiles", real_profiles
+    )
+
+    monkeypatch.setattr(
+        adaptive, "get_provider_statistics", real_statistics
+    )
+
+    updated = find_model(
+        adaptive.load_adaptive_profiles(
+            "coding", mode="real"
+        )
+    )
+
+    assert updated.simulated is False
+    assert updated.reliability == pytest.approx(0.8)
+    assert updated.latency_ms == 4500.0
+    assert updated.quality == baseline.quality
+    assert updated.cost_usd == baseline.cost_usd

@@ -68,16 +68,21 @@ export default function Evaluations({ benchmarkOnly = false }) {
 
   const metrics = [
     ['Evaluation cases', dataset?.total_cases ?? 0],
-    ['Completed evaluations', summary.completed ?? 0],
+    ['Completed evaluations', summary.completed_evaluations ?? 0],
     ['Average quality', Number(summary.average_quality_score ?? 0).toFixed(3)],
-    ['Passed evaluations', summary.passed ?? 0],
+    ['Passed evaluations', summary.passed_evaluations ?? 0],
+    ['Pass rate', `${summary.pass_rate ?? 0}%`],
+    ['Failed executions', summary.failed_evaluations ?? 0],
   ]
 
   return (
     <>
       <div className="notice">
-        Stored simulated benchmark results. Quality scores measure
-        placeholder responses using heuristic evaluation metrics.
+        {data?.benchmark_mode === 'real'
+          ? 'Real local LLM benchmark results. Quality scores are heuristic measurements, not verified factual accuracy.'
+          : data?.benchmark_mode === 'simulated'
+            ? 'Stored simulated benchmark results using placeholder responses.'
+            : 'Benchmark results are not yet available.'}
       </div>
 
       {error && <div className="error">{error}</div>}
@@ -110,7 +115,9 @@ export default function Evaluations({ benchmarkOnly = false }) {
                 <th>{benchmarkOnly ? 'Model' : 'Task type'}</th>
                 <th>Quality score</th>
                 <th>Average latency</th>
-                <th>Simulated cost</th>
+                <th>{data?.benchmark_mode === 'real'
+                  ? 'External API cost'
+                  : 'Simulated cost'}</th>
               </tr>
             </thead>
 

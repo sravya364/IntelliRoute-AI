@@ -14,15 +14,24 @@ REPORT_PATH = (
 )
 
 
-def load_model_profiles(task_type=None, path=None):
+def load_model_profiles(task_type=None, path=None, mode="simulated"):
 
-    path = Path(path) if path is not None else REPORT_PATH
+    if mode not in {"simulated", "real"}:
+        raise ValueError("Unsupported benchmark mode")
+
+    default_path = (
+        ROOT_DIR / "benchmarks" / "agent_real_baseline_v1.json"
+        if mode == "real"
+        else REPORT_PATH
+    )
+
+    path = Path(path) if path is not None else default_path
 
     report = json.loads(
         path.read_text(encoding="utf-8")
     )
 
-    if report["benchmark_mode"] != "simulated":
+    if report["benchmark_mode"] != mode:
         raise ValueError("Unsupported benchmark mode")
 
     if task_type is None:
@@ -60,7 +69,7 @@ def load_model_profiles(task_type=None, path=None):
                 ),
                 latency_ms=record["average_latency_ms"],
                 reliability=completed / total,
-                simulated=True,
+                simulated=(mode == "simulated"),
             )
         )
 

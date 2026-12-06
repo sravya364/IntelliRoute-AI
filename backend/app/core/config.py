@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     ollama_lite_model: str = "qwen2.5:0.5b"
     ollama_balanced_model: str = "qwen2.5:1.5b"
     ollama_pro_model: str = "qwen2.5:3b"
+    ollama_enabled_models: str = "intelliroute-lite,intelliroute-balanced,intelliroute-pro"
 
     model_config = SettingsConfigDict(
         env_file=".env",

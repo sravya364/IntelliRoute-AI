@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import Counter
 
 from fastapi import APIRouter, HTTPException
+from backend.app.core.config import settings
 
 from backend.app.agents.dataset import load_agent_cases
 
@@ -25,16 +26,35 @@ REPORT_PATH = (
 
 def load_benchmark_report():
 
-    if not REPORT_PATH.is_file():
+    mode = (
+        "real" if settings.provider_mode == "ollama"
+        else "simulated"
+    )
+
+    path = (
+        ROOT_DIR / "benchmarks" / "agent_real_baseline_v1.json"
+        if mode == "real"
+        else REPORT_PATH
+    )
+
+    if not path.is_file():
         raise HTTPException(
             status_code=404,
             detail="Benchmark report not available",
         )
 
     try:
-        return json.loads(
-            REPORT_PATH.read_text(encoding="utf-8")
+        report = json.loads(
+            path.read_text(encoding="utf-8")
         )
+
+        if report.get("benchmark_mode") != mode:
+            raise HTTPException(
+                status_code=500,
+                detail="Benchmark mode mismatch",
+            )
+
+        return report
 
     except (OSError, json.JSONDecodeError):
         raise HTTPException(
